@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora Transformada de Laplace</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- MathJax -->
+    <script>
+        MathJax = {
+            tex: { inlineMath: [['\\(', '\\)']] }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Calculadora de Transformada de Laplace</h1>
+
+    <div class="input-section">
+        <label>Selecciona el tipo de función:</label>
+        <select id="tipoFuncion">
+            <option value="constante">Constante (c)</option>
+            <option value="potencia">t^n</option>
+            <option value="constantePotencia">K t^n</option>
+            <option value="exponencialPositiva">e^(at)</option>
+            <option value="exponencialNegativa">e^(-at)</option>
+            <option value="expPotenciaNegativa">e^(-at)t^n</option>
+            <option value="seno">sin(at)</option>
+            <option value="coseno">cos(at)</option>
+        </select>
+
+
+        <div id="inputsDinamicos"></div>
+        <button onclick="calcularLaplace()">Calcular</button>
+    </div>
+
+    <div class="resultado">
+        <h2>Fórmula utilizada</h2>
+        <div id="formula"></div>
+
+        <h2>Desarrollo paso a paso</h2>
+        <div id="pasos"></div>
+
+        <h2>Resultado Final</h2>
+        <div id="resultadoFinal"></div>
+    </div>
+
+    <!-- <div class="grafica">
+        <h2>Gráfica de f(t)</h2>
+        <canvas id="grafica"></canvas>
+    </div> -->
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
